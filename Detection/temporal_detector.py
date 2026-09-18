@@ -325,12 +325,20 @@ def print_results(temporal_results, drift_stats, eval_data, snapshot_data):
     print(f"  HIGH threshold (μ+2σ):     {drift_stats['high_threshold']:.6f}")
     print(f"  MEDIUM threshold (μ+1σ):   {drift_stats['medium_threshold']:.6f}")
 
-    print_section("Top 15 Drifting Users")
-    sorted_users = sorted(
+    sorted_all = sorted(
         temporal_results.items(),
         key=lambda x: x[1]["temporal_score"],
         reverse=True,
-    )[:15]
+    )
+    
+    flagged = [u for u in sorted_all if u[1]["temporal_level"] in ("HIGH", "MEDIUM")]
+    
+    if len(flagged) > 15:
+        sorted_users = flagged
+        print_section(f"Top {len(sorted_users)} Drifting Users (All High/Medium)")
+    else:
+        sorted_users = sorted_all[:15]
+        print_section("Top 15 Drifting Users")
 
     print(f"  {'User':<30} {'Static':>7} {'Drift':>7} {'Combined':>9} {'Drift':>6} {'Temporal':>9} {'Policies':>9}")
     print(f"  {'':─<30} {'Score':─>7} {'Score':─>7} {'Score':─>9} {'Level':─>6} {'Level':─>9} {'Δ':─>9}")

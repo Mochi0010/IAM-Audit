@@ -1,0 +1,43 @@
+{
+  "run_id": "20260918_183612_001",
+  "timestamp": "2026-09-18T18:36:12.751336",
+  "audit_type": "static",
+  "n_entities": 204,
+  "n_policies": 142,
+  "n_actions": 155,
+  "n_flagged": 18,
+  "level_counts": {
+    "HIGH": 12,
+    "MEDIUM": 6,
+    "LOW": 186
+  },
+  "anomaly_type_counts": {
+    "SuperAdmin": 4,
+    "WildcardAbuse": 4,
+    "PolicyHoarder": 4,
+    "DormantAdmin": 0,
+    "BridgeUser": 2,
+    "PrivEscalation": 0,
+    "DataExfil": 0
+  },
+  "anomaly_type_totals": {
+    "SuperAdmin": 4,
+    "WildcardAbuse": 4,
+    "PolicyHoarder": 4,
+    "DormantAdmin": 4,
+    "BridgeUser": 4,
+    "PrivEscalation": 2,
+    "DataExfil": 2
+  },
+  "runtime": 0.3219592571258545,
+  "ground_truth_available": false,
+  "ground_truth_path": null,
+  "config": {
+    "h_weight": 0.4,
+    "ml_weight": 0.6,
+    "isolation_forest_estimators": 200,
+    "contamination": 0.1,
+    "random_state": 42
+  },
+  "metrics": null
+}

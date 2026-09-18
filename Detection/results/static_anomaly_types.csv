@@ -1,0 +1,8 @@
+anomaly_type,actual_injected,detected,detection_rate
+BridgeUser,4,2,0.5
+DataExfil,2,0,0.0
+DormantAdmin,4,0,0.0
+PolicyHoarder,4,4,1.0
+PrivEscalation,2,0,0.0
+SuperAdmin,4,4,1.0
+WildcardAbuse,4,4,1.0

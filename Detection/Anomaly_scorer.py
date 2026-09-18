@@ -83,7 +83,7 @@ def _compute_ml_scores(entity_nodes, node_vectors):
     return ml_scores
 
 
-def calculate_anomaly_scores(G, node_vectors):
+def calculate_anomaly_scores(G, node_vectors, h_weight=0.4, ml_weight=0.6):
     heuristic_scores = _compute_heuristic_scores(G)
     entity_nodes = list(heuristic_scores.keys())
 
@@ -104,7 +104,7 @@ def calculate_anomaly_scores(G, node_vectors):
 
     combined = {}
     for n in entity_nodes:
-        combined[n] = 0.4 * h_normalized[n] + 0.6 * ml_scores[n]
+        combined[n] = h_weight * h_normalized[n] + ml_weight * ml_scores[n]
 
     c_values = np.array([combined[n] for n in entity_nodes])
     mean = np.mean(c_values)

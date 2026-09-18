@@ -3,6 +3,7 @@ from flask_cors import CORS
 import sys
 import os
 import io
+import time
 import numpy as np
 
 detection_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Detection'))
@@ -12,6 +13,7 @@ if detection_path not in sys.path:
 import Run
 from Vector_gen import generate_feature_vectors
 from Anomaly_scorer import calculate_anomaly_scores
+import audit_evaluator
 
 app = Flask(__name__)
 CORS(app)
@@ -25,9 +27,44 @@ def audit():
     file = request.files['file']
 
     try:
+        start_time = time.time()
         file_buffer = io.BytesIO(file.read())
-        results = Run.run_audit_from_buffer(file_buffer)
-        return jsonify({"results": results})
+        raw = file_buffer.read()
+        text = raw.decode('utf-8') if isinstance(raw, bytes) else raw
+
+        if text.strip().startswith('<'):
+            import networkx as nx
+            G = nx.read_graphml(io.StringIO(text))
+        else:
+            G = Run.build_graph_from_csv(io.StringIO(text))
+
+        vectors = generate_feature_vectors(G)
+        risk_report = calculate_anomaly_scores(G, vectors)
+        runtime = time.time() - start_time
+
+        # Build the normal audit response (same as Run.run_audit_from_buffer)
+        report = {"users": []}
+        for entity, data in risk_report.items():
+            if data['level'] == "LOW":
+                continue
+            report["users"].append({
+                "name": entity,
+                "score": float(round(data['score'], 2)),
+                "level": data['level'],
+                "description": Run.generate_description(entity, G, data['level'])
+            })
+        report["users"] = sorted(report["users"], key=lambda x: x['score'], reverse=True)[:15]
+
+        # Per-audit evaluation (prints to console, saves JSON record)
+        try:
+            audit_evaluator.evaluate_static_audit(
+                risk_report=risk_report, G=G,
+                runtime=runtime, labels_dir=None,
+            )
+        except Exception as eval_err:
+            print(f"[EVAL WARNING] Per-audit evaluation failed: {eval_err}")
+
+        return jsonify({"results": report})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -39,6 +76,7 @@ def temporal_audit():
         return jsonify({"error": "Upload at least 2 snapshot CSV files"}), 400
 
     try:
+        start_time = time.time()
         file_entries = []
         for f in files:
             file_entries.append({
@@ -182,18 +220,34 @@ def temporal_audit():
         n_high = sum(1 for r in results_list if r["drift_level"] == "HIGH")
         n_med = sum(1 for r in results_list if r["drift_level"] == "MEDIUM")
 
+        temporal_runtime = time.time() - start_time
+
+        response_stats = {
+            "total_users": len(results_list),
+            "high_drift": n_high,
+            "medium_drift": n_med,
+            "drift_mean": round(drift_mean, 6),
+            "drift_std": round(drift_std, 6),
+            "n_snapshots": len(snapshots),
+        }
+
+        # Per-audit evaluation (prints to console, saves JSON record)
+        try:
+            audit_evaluator.evaluate_temporal_audit(
+                results_list=results_list,
+                snapshot_info=snapshot_info,
+                stats=response_stats,
+                runtime=temporal_runtime,
+                labels_dir=None,
+            )
+        except Exception as eval_err:
+            print(f"[EVAL WARNING] Per-audit temporal evaluation failed: {eval_err}")
+
         return jsonify({
             "results": {
                 "users": top_results,
                 "snapshots": snapshot_info,
-                "stats": {
-                    "total_users": len(results_list),
-                    "high_drift": n_high,
-                    "medium_drift": n_med,
-                    "drift_mean": round(drift_mean, 6),
-                    "drift_std": round(drift_std, 6),
-                    "n_snapshots": len(snapshots),
-                },
+                "stats": response_stats,
             }
         })
 

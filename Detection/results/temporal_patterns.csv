@@ -1,0 +1,5 @@
+pattern,actual_injected,detected,detection_rate
+SlowCreep,4,4,1.0
+RapidEscalation,3,3,1.0
+SuddenAdmin,3,0,0.0
+DataAggregator,2,2,1.0
