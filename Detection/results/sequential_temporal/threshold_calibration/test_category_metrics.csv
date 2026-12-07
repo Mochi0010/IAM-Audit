@@ -1,0 +1,10 @@
+Category,Configuration,Threshold,TotalInCat,F1,Precision,Recall,FPR,TP,FP,TN,FN
+Static,Baseline (Default),25.33,40,0.6098,0.5952,0.625,0.081,25,17,193,15
+Static,Calibrated Strategy A (Max F1),15.5,40,0.6182,0.4857,0.85,0.1714,34,36,174,6
+Static,Calibrated Strategy B (FPR <= 5%),31.0,40,0.6197,0.7097,0.55,0.0429,22,9,201,18
+Temporal,Baseline (Default),25.33,40,0.3235,0.3929,0.275,0.081,11,17,193,29
+Temporal,Calibrated Strategy A (Max F1),15.5,40,0.566,0.4545,0.75,0.1714,30,36,174,10
+Temporal,Calibrated Strategy B (FPR <= 5%),31.0,40,0.2807,0.4706,0.2,0.0429,8,9,201,32
+Mixed,Baseline (Default),25.33,10,0.4571,0.32,0.8,0.081,8,17,193,2
+Mixed,Calibrated Strategy A (Max F1),15.5,10,0.3571,0.2174,1.0,0.1714,10,36,174,0
+Mixed,Calibrated Strategy B (FPR <= 5%),31.0,10,0.5926,0.4706,0.8,0.0429,8,9,201,2

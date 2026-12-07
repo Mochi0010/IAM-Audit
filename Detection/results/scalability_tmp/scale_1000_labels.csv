@@ -1029,16 +1029,6 @@ ANOMALY_PolicyHoarder_06,PolicyHoarder,1
 ANOMALY_PolicyHoarder_07,PolicyHoarder,1
 ANOMALY_PolicyHoarder_08,PolicyHoarder,1
 ANOMALY_PolicyHoarder_09,PolicyHoarder,1
-ANOMALY_DormantAdmin_00,DormantAdmin,1
-ANOMALY_DormantAdmin_01,DormantAdmin,1
-ANOMALY_DormantAdmin_02,DormantAdmin,1
-ANOMALY_DormantAdmin_03,DormantAdmin,1
-ANOMALY_DormantAdmin_04,DormantAdmin,1
-ANOMALY_DormantAdmin_05,DormantAdmin,1
-ANOMALY_DormantAdmin_06,DormantAdmin,1
-ANOMALY_DormantAdmin_07,DormantAdmin,1
-ANOMALY_DormantAdmin_08,DormantAdmin,1
-ANOMALY_DormantAdmin_09,DormantAdmin,1
 ANOMALY_BridgeUser_00,BridgeUser,1
 ANOMALY_BridgeUser_01,BridgeUser,1
 ANOMALY_BridgeUser_02,BridgeUser,1
@@ -1054,8 +1044,3 @@ ANOMALY_PrivEscalation_01,PrivilegeEscalator,1
 ANOMALY_PrivEscalation_02,PrivilegeEscalator,1
 ANOMALY_PrivEscalation_03,PrivilegeEscalator,1
 ANOMALY_PrivEscalation_04,PrivilegeEscalator,1
-ANOMALY_DataExfil_00,DataExfiltrator,1
-ANOMALY_DataExfil_01,DataExfiltrator,1
-ANOMALY_DataExfil_02,DataExfiltrator,1
-ANOMALY_DataExfil_03,DataExfiltrator,1
-ANOMALY_DataExfil_04,DataExfiltrator,1

@@ -1,0 +1,444 @@
+[
+  {
+    "entity": "DRIFT_DataAggregator_00",
+    "anomaly_type": "DataAggregator",
+    "first_abnormal_snapshot": 3,
+    "snapshots_affected": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 4,
+    "total_privilege_change": 3,
+    "initial_action_count": 3,
+    "final_action_count": 18,
+    "total_action_change": 15,
+    "new_policies": [
+      "AmazonDynamoDBFullAccess",
+      "AmazonRDSFullAccess",
+      "AmazonRedshiftFullAccess",
+      "AmazonS3FullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_DataAggregator_01",
+    "anomaly_type": "DataAggregator",
+    "first_abnormal_snapshot": 3,
+    "snapshots_affected": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 4,
+    "total_privilege_change": 3,
+    "initial_action_count": 3,
+    "final_action_count": 18,
+    "total_action_change": 15,
+    "new_policies": [
+      "AmazonDynamoDBFullAccess",
+      "AmazonRDSFullAccess",
+      "AmazonRedshiftFullAccess",
+      "AmazonS3FullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_DataAggregator_02",
+    "anomaly_type": "DataAggregator",
+    "first_abnormal_snapshot": 3,
+    "snapshots_affected": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 4,
+    "total_privilege_change": 3,
+    "initial_action_count": 3,
+    "final_action_count": 18,
+    "total_action_change": 15,
+    "new_policies": [
+      "AmazonDynamoDBFullAccess",
+      "AmazonRDSFullAccess",
+      "AmazonRedshiftFullAccess",
+      "AmazonS3FullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_DataAggregator_03",
+    "anomaly_type": "DataAggregator",
+    "first_abnormal_snapshot": 3,
+    "snapshots_affected": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 4,
+    "total_privilege_change": 3,
+    "initial_action_count": 3,
+    "final_action_count": 18,
+    "total_action_change": 15,
+    "new_policies": [
+      "AmazonDynamoDBFullAccess",
+      "AmazonRDSFullAccess",
+      "AmazonRedshiftFullAccess",
+      "AmazonS3FullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_DataAggregator_04",
+    "anomaly_type": "DataAggregator",
+    "first_abnormal_snapshot": 3,
+    "snapshots_affected": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 4,
+    "total_privilege_change": 3,
+    "initial_action_count": 3,
+    "final_action_count": 18,
+    "total_action_change": 15,
+    "new_policies": [
+      "AmazonDynamoDBFullAccess",
+      "AmazonRDSFullAccess",
+      "AmazonRedshiftFullAccess",
+      "AmazonS3FullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_RapidEscalation_00",
+    "anomaly_type": "RapidEscalation",
+    "first_abnormal_snapshot": 5,
+    "snapshots_affected": [
+      5,
+      6
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 6,
+    "total_privilege_change": 4,
+    "initial_action_count": 4,
+    "final_action_count": 10,
+    "total_action_change": 6,
+    "new_policies": [
+      "AWSIoT1ClickFullAccess",
+      "AWSMarketplaceProcurementSystemAdminFullAccess",
+      "IAMFullAccess",
+      "TranslateFullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_RapidEscalation_01",
+    "anomaly_type": "RapidEscalation",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 6,
+    "total_privilege_change": 4,
+    "initial_action_count": 4,
+    "final_action_count": 10,
+    "total_action_change": 6,
+    "new_policies": [
+      "AWSIoTFullAccess",
+      "AmazonRDSFullAccess",
+      "CloudWatchAgentAdminPolicy",
+      "IAMFullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_RapidEscalation_02",
+    "anomaly_type": "RapidEscalation",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 6,
+    "total_privilege_change": 4,
+    "initial_action_count": 5,
+    "final_action_count": 11,
+    "total_action_change": 6,
+    "new_policies": [
+      "AWSAppSyncAdministrator",
+      "AWSPrivateMarketplaceAdminFullAccess",
+      "AmazonMQFullAccess",
+      "IAMFullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_RapidEscalation_03",
+    "anomaly_type": "RapidEscalation",
+    "first_abnormal_snapshot": 5,
+    "snapshots_affected": [
+      5,
+      6
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 6,
+    "total_privilege_change": 4,
+    "initial_action_count": 6,
+    "final_action_count": 12,
+    "total_action_change": 6,
+    "new_policies": [
+      "AWSSSODirectoryAdministrator",
+      "AutoScalingFullAccess",
+      "ElementalAppliancesSoftwareFullAccess",
+      "IAMFullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_RapidEscalation_04",
+    "anomaly_type": "RapidEscalation",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 6,
+    "total_privilege_change": 4,
+    "initial_action_count": 5,
+    "final_action_count": 11,
+    "total_action_change": 6,
+    "new_policies": [
+      "AWSDataExchangeSubscriberFullAccess",
+      "AWSMarketplaceProcurementSystemAdminFullAccess",
+      "IAMFullAccess",
+      "NeptuneConsoleFullAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SlowCreep_00",
+    "anomaly_type": "SlowCreep",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 5,
+    "total_privilege_change": 4,
+    "initial_action_count": 3,
+    "final_action_count": 16,
+    "total_action_change": 13,
+    "new_policies": [
+      "AWSCodeBuildDeveloperAccess",
+      "AWSCodeDeployReadOnlyAccess",
+      "AmazonCognitoDeveloperAuthenticatedIdentities",
+      "AmazonWorkSpacesApplicationManagerAdminAccess"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SlowCreep_01",
+    "anomaly_type": "SlowCreep",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 5,
+    "total_privilege_change": 4,
+    "initial_action_count": 3,
+    "final_action_count": 15,
+    "total_action_change": 12,
+    "new_policies": [
+      "AWSFMAdminFullAccess",
+      "AWSServiceCatalogAdminReadOnlyAccess",
+      "AlexaForBusinessDeviceSetup",
+      "ComprehendReadOnly"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SlowCreep_02",
+    "anomaly_type": "SlowCreep",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 5,
+    "total_privilege_change": 4,
+    "initial_action_count": 4,
+    "final_action_count": 20,
+    "total_action_change": 16,
+    "new_policies": [
+      "AWSSSOMemberAccountAdministrator",
+      "AmazonEKSWorkerNodePolicy",
+      "CloudWatchReadOnlyAccess",
+      "IAMUserChangePassword"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SlowCreep_03",
+    "anomaly_type": "SlowCreep",
+    "first_abnormal_snapshot": 2,
+    "snapshots_affected": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 6,
+    "total_privilege_change": 5,
+    "initial_action_count": 2,
+    "final_action_count": 14,
+    "total_action_change": 12,
+    "new_policies": [
+      "AWSB9InternalServicePolicy",
+      "AWSBackupOperatorAccess",
+      "AWSFMAdminFullAccess",
+      "AmazonKendraReadOnlyAccess",
+      "DatabaseAdministrator"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SlowCreep_04",
+    "anomaly_type": "SlowCreep",
+    "first_abnormal_snapshot": 4,
+    "snapshots_affected": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "initial_policy_count": 1,
+    "final_policy_count": 5,
+    "total_privilege_change": 4,
+    "initial_action_count": 4,
+    "final_action_count": 17,
+    "total_action_change": 13,
+    "new_policies": [
+      "AWSCloudMapRegisterInstanceAccess",
+      "AWSPrivateMarketplaceAdminFullAccess",
+      "AmazonESFullAccess",
+      "AmazonQLDBReadOnly"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SuddenAdmin_00",
+    "anomaly_type": "SuddenAdmin",
+    "first_abnormal_snapshot": 6,
+    "snapshots_affected": [
+      6
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 3,
+    "total_privilege_change": 1,
+    "initial_action_count": 5,
+    "final_action_count": 6,
+    "total_action_change": 1,
+    "new_policies": [
+      "AWSSSOMemberAccountAdministrator"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SuddenAdmin_01",
+    "anomaly_type": "SuddenAdmin",
+    "first_abnormal_snapshot": 6,
+    "snapshots_affected": [
+      6
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 3,
+    "total_privilege_change": 1,
+    "initial_action_count": 5,
+    "final_action_count": 6,
+    "total_action_change": 1,
+    "new_policies": [
+      "CloudWatchAgentAdminPolicy"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SuddenAdmin_02",
+    "anomaly_type": "SuddenAdmin",
+    "first_abnormal_snapshot": 7,
+    "snapshots_affected": [
+      7
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 3,
+    "total_privilege_change": 1,
+    "initial_action_count": 5,
+    "final_action_count": 6,
+    "total_action_change": 1,
+    "new_policies": [
+      "AmazonWorkSpacesAdmin"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SuddenAdmin_03",
+    "anomaly_type": "SuddenAdmin",
+    "first_abnormal_snapshot": 8,
+    "snapshots_affected": [
+      8
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 3,
+    "total_privilege_change": 1,
+    "initial_action_count": 5,
+    "final_action_count": 6,
+    "total_action_change": 1,
+    "new_policies": [
+      "NetworkAdministrator"
+    ],
+    "ground_truth_label": 1
+  },
+  {
+    "entity": "DRIFT_SuddenAdmin_04",
+    "anomaly_type": "SuddenAdmin",
+    "first_abnormal_snapshot": 5,
+    "snapshots_affected": [
+      5
+    ],
+    "initial_policy_count": 2,
+    "final_policy_count": 3,
+    "total_privilege_change": 1,
+    "initial_action_count": 4,
+    "final_action_count": 5,
+    "total_action_change": 1,
+    "new_policies": [
+      "AdministratorAccess"
+    ],
+    "ground_truth_label": 1
+  }
+]

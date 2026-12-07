@@ -1,0 +1,293 @@
+{
+  "dataset_type": "temporal",
+  "generation_timestamp": "2026-09-19T00:09:24+0530",
+  "parameters": {
+    "seed": 42,
+    "n_snapshots": 8,
+    "n_normal": 200,
+    "n_organic": 20,
+    "n_slow_creep": 5,
+    "n_rapid_escalation": 5,
+    "n_sudden_admin": 5,
+    "n_data_aggregator": 5,
+    "total_entities": 240,
+    "total_anomalies": 20,
+    "split": "train",
+    "purpose": "train"
+  },
+  "summary": {
+    "total_entities": 240,
+    "normal_entities": 200,
+    "organic_change_entities": 20,
+    "anomalous_entities": 20,
+    "n_snapshots": 8,
+    "random_seed": 42,
+    "anomaly_rate": 0.0833,
+    "class_balance": {
+      "normal_ratio": 0.9167,
+      "anomaly_ratio": 0.0833
+    }
+  },
+  "anomaly_type_counts": {
+    "SlowCreep": 5,
+    "RapidEscalation": 5,
+    "SuddenAdmin": 5,
+    "DataAggregator": 5
+  },
+  "entity_type_counts": {
+    "Stable": 200,
+    "Organic": 20,
+    "SlowCreep": 5,
+    "RapidEscalation": 5,
+    "SuddenAdmin": 5,
+    "DataAggregator": 5
+  },
+  "anomaly_schedule": [
+    {
+      "entity": "DRIFT_SlowCreep_00",
+      "type": "SlowCreep",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SlowCreep_01",
+      "type": "SlowCreep",
+      "first_abnormal_snapshot": 3,
+      "snapshots_affected": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SlowCreep_02",
+      "type": "SlowCreep",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SlowCreep_03",
+      "type": "SlowCreep",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SlowCreep_04",
+      "type": "SlowCreep",
+      "first_abnormal_snapshot": 4,
+      "snapshots_affected": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_RapidEscalation_00",
+      "type": "RapidEscalation",
+      "first_abnormal_snapshot": 5,
+      "snapshots_affected": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_RapidEscalation_01",
+      "type": "RapidEscalation",
+      "first_abnormal_snapshot": 4,
+      "snapshots_affected": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_RapidEscalation_02",
+      "type": "RapidEscalation",
+      "first_abnormal_snapshot": 4,
+      "snapshots_affected": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_RapidEscalation_03",
+      "type": "RapidEscalation",
+      "first_abnormal_snapshot": 4,
+      "snapshots_affected": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_RapidEscalation_04",
+      "type": "RapidEscalation",
+      "first_abnormal_snapshot": 5,
+      "snapshots_affected": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SuddenAdmin_00",
+      "type": "SuddenAdmin",
+      "first_abnormal_snapshot": 6,
+      "snapshots_affected": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SuddenAdmin_01",
+      "type": "SuddenAdmin",
+      "first_abnormal_snapshot": 5,
+      "snapshots_affected": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SuddenAdmin_02",
+      "type": "SuddenAdmin",
+      "first_abnormal_snapshot": 7,
+      "snapshots_affected": [
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SuddenAdmin_03",
+      "type": "SuddenAdmin",
+      "first_abnormal_snapshot": 5,
+      "snapshots_affected": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_SuddenAdmin_04",
+      "type": "SuddenAdmin",
+      "first_abnormal_snapshot": 6,
+      "snapshots_affected": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_DataAggregator_00",
+      "type": "DataAggregator",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_DataAggregator_01",
+      "type": "DataAggregator",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_DataAggregator_02",
+      "type": "DataAggregator",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_DataAggregator_03",
+      "type": "DataAggregator",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "entity": "DRIFT_DataAggregator_04",
+      "type": "DataAggregator",
+      "first_abnormal_snapshot": 2,
+      "snapshots_affected": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

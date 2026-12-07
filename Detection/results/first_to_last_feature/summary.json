@@ -1,0 +1,86 @@
+{
+  "experiment": "first_to_last_feature_evaluation",
+  "feature_definition": {
+    "name": "first_to_last_drift",
+    "formula": "||v_Tlast - v_Tfirst||_2",
+    "description": "Euclidean distance between the feature vector at the last observed snapshot (T6) and the first observed snapshot (T1). Captures total privilege/access accumulation across the full observation window. In production, T1 and T6 would correspond to actual first_observed_timestamp and last_observed_timestamp."
+  },
+  "dataset": {
+    "total_entities": 1500,
+    "normal": 1050,
+    "anomaly": 450,
+    "snapshots": 6
+  },
+  "baseline_results": {
+    "features": [
+      "cumulative_drift",
+      "max_step_drift",
+      "mean_step_drift",
+      "drift_std",
+      "drift_trend",
+      "mean_acceleration",
+      "max_acceleration",
+      "change_event_count",
+      "elevated_persistence_ratio"
+    ],
+    "n_features": 9,
+    "fusion_alpha05": {
+      "tp": 212,
+      "tn": 1003,
+      "fp": 47,
+      "fn": 238,
+      "accuracy": 0.81,
+      "precision": 0.8185328185328186,
+      "recall": 0.4711111111111111,
+      "f1": 0.5980253878702397,
+      "specificity": 0.9552380952380952,
+      "fpr": 0.04476190476190476,
+      "fnr": 0.5288888888888889
+    },
+    "da_recall": 0.0
+  },
+  "new_results": {
+    "features": [
+      "cumulative_drift",
+      "max_step_drift",
+      "mean_step_drift",
+      "drift_std",
+      "drift_trend",
+      "mean_acceleration",
+      "max_acceleration",
+      "change_event_count",
+      "elevated_persistence_ratio",
+      "first_to_last_drift"
+    ],
+    "n_features": 10,
+    "fusion_alpha05": {
+      "tp": 206,
+      "tn": 1006,
+      "fp": 44,
+      "fn": 244,
+      "accuracy": 0.808,
+      "precision": 0.824,
+      "recall": 0.4577777777777778,
+      "f1": 0.5885714285714286,
+      "specificity": 0.9580952380952381,
+      "fpr": 0.0419047619047619,
+      "fnr": 0.5422222222222223
+    },
+    "da_recall": 0.0
+  },
+  "deltas": {
+    "delta_f1": -0.0095,
+    "delta_precision": 0.0055,
+    "delta_recall": -0.0133,
+    "delta_fpr": -0.0029
+  },
+  "multi_seed": {
+    "baseline_f1_mean": 0.6024,
+    "baseline_f1_std": 0.0046,
+    "new_f1_mean": 0.5907,
+    "new_f1_std": 0.0092,
+    "baseline_da_recall_mean": 0.0,
+    "new_da_recall_mean": 0.0
+  },
+  "runtime_seconds": 14.81
+}

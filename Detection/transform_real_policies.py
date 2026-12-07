@@ -5,6 +5,13 @@ import random
 import sys
 from collections import defaultdict
 
+# Force UTF-8 output on Windows
+if sys.stdout.encoding != "utf-8":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_JSON = os.path.join(SCRIPT_DIR, "Datasets", "managed_policies_raw.json")
 OUTPUT_DIR = os.path.join(SCRIPT_DIR, "Datasets")
@@ -124,13 +131,6 @@ def build_dataset(policies, n_normal=200, n_anomalies_per_type=5, seed=42):
         selected = random.sample(ro_names, min(random.randint(8, 12), len(ro_names)))
         add_user(name, "User", selected)
         labels.append((name, "PolicyHoarder"))
-
-    print(f"  Injecting {n_anomalies_per_type} DormantAdmin anomalies...")
-    for i in range(n_anomalies_per_type):
-        name = f"ANOMALY_DormantAdmin_{i:02d}"
-        admin_pick = ["AdministratorAccess"] if "AdministratorAccess" in policies else random.sample(admin_names, 1)
-        add_user(name, "User", admin_pick if isinstance(admin_pick, list) else [admin_pick])
-        labels.append((name, "DormantAdmin"))
 
     print(f"  Injecting {n_anomalies_per_type} BridgeUser anomalies...")
     for i in range(n_anomalies_per_type):

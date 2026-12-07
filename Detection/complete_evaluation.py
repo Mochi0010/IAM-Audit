@@ -771,7 +771,13 @@ def main():
 
     print(f"\n{SEP}")
     print(f"  Evaluation complete.")
-    print(f"{SEP}\n")
+    print(f"{SEP}")
+    print(f"\n  NOTE: For strengthened research evaluation with multi-seed")
+    print(f"  experiments, dataset validation, and temporal coverage reports,")
+    print(f"  use the research evaluation framework:")
+    print(f"    python research_evaluation.py temporal --snapshot-dir Datasets/Temporal_v2 --seeds 42 43 44 45 46")
+    print(f"    python research_evaluation.py static --dataset Datasets/real_catalog_200_dataset.csv --labels Datasets/real_catalog_200_labels.csv --seeds 42 43 44 45 46")
+    print()
 
 
 if __name__ == "__main__":

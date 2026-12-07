@@ -1,0 +1,13 @@
+Subtype,Total,Heuristic,Heuristic_Rate,Isolation Forest,Isolation Forest_Rate,Static Fusion,Static Fusion_Rate,Drift,Drift_Rate,Full Fusion,Full Fusion_Rate
+BridgeUser,50,0,0.0,8,0.16,8,0.16,10,0.2,11,0.22
+DataAggregator,50,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0
+MixedBridge_SlowCreep,10,9,0.9,10,1.0,10,1.0,5,0.5,10,1.0
+MixedHoarder_DataAggregator,10,10,1.0,10,1.0,10,1.0,0,0.0,10,1.0
+MixedSuperAdmin_SlowCreep,15,15,1.0,6,0.4,7,0.4667,0,0.0,5,0.3333
+MixedWildcard_RapidEscalation,15,3,0.2,10,0.6667,10,0.6667,15,1.0,15,1.0
+PolicyHoarder,50,12,0.24,50,1.0,50,1.0,1,0.02,49,0.98
+RapidEscalation,50,50,1.0,15,0.3,19,0.38,12,0.24,16,0.32
+SlowCreep,50,31,0.62,13,0.26,12,0.24,28,0.56,27,0.54
+SuddenAdmin,50,0,0.0,0,0.0,0,0.0,11,0.22,11,0.22
+SuperAdmin,50,8,0.16,11,0.22,6,0.12,8,0.16,8,0.16
+WildcardAbuse,50,0,0.0,37,0.74,36,0.72,36,0.72,50,1.0

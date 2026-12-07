@@ -1,0 +1,50 @@
+{
+  "experiment_type": "static",
+  "dataset_name": "real_catalog_200_dataset.csv",
+  "dataset_params": {
+    "actual_entities": 198,
+    "labeled_entities": 198,
+    "normal_count": 180,
+    "anomaly_count": 18,
+    "anomaly_type_distribution": {
+      "Normal": 180,
+      "SuperAdmin": 4,
+      "WildcardAbuse": 4,
+      "PolicyHoarder": 4,
+      "BridgeUser": 4,
+      "PrivilegeEscalator": 2
+    },
+    "class_balance": {
+      "normal_ratio": 0.9091,
+      "anomaly_ratio": 0.0909
+    },
+    "total_rows": 1505
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "model_params": {
+    "h_weight": 0.4,
+    "ml_weight": 0.6,
+    "isolation_forest_estimators": 200,
+    "contamination": 0.1
+  },
+  "alpha": null,
+  "anomaly_categories": [
+    "Normal",
+    "SuperAdmin",
+    "WildcardAbuse",
+    "PolicyHoarder",
+    "BridgeUser",
+    "PrivilegeEscalator"
+  ],
+  "purpose": "evaluation",
+  "timestamp": "2026-09-19T00:17:20.480388",
+  "framework_version": "2.0",
+  "total_runtime": 1.3300275802612305,
+  "n_seeds": 5
+}

@@ -1,0 +1,91 @@
+{
+  "experiment_metadata": {
+    "benchmark_dir": "C:\\Stuff\\Set\\Detection\\Datasets\\mixed_temporal_benchmark",
+    "n_total_entities": 1500,
+    "n_normal": 1050,
+    "n_anomaly": 450,
+    "n_snapshots": 6,
+    "total_runtime_seconds": 22.0
+  },
+  "derived_parameters": {
+    "change_threshold": 0.22252647230621808,
+    "elevated_threshold": 30.736111037008065,
+    "n_total_transitions": 7500,
+    "transition_mean": 0.09738268997115615,
+    "transition_std": 0.25028756467012386,
+    "static_score_mean": 16.62389777777778,
+    "static_score_std": 14.112213259230286
+  },
+  "endpoint_baseline": {
+    "drift_only": {
+      "tp": 97,
+      "tn": 1016,
+      "fp": 34,
+      "fn": 353,
+      "accuracy": 0.742,
+      "precision": 0.7404580152671756,
+      "recall": 0.21555555555555556,
+      "f1": 0.3339070567986231,
+      "specificity": 0.9676190476190476,
+      "fpr": 0.03238095238095238,
+      "fnr": 0.7844444444444445
+    },
+    "fusion_alpha05": {
+      "tp": 196,
+      "tn": 1008,
+      "fp": 42,
+      "fn": 254,
+      "accuracy": 0.8026666666666666,
+      "precision": 0.8235294117647058,
+      "recall": 0.43555555555555553,
+      "f1": 0.569767441860465,
+      "specificity": 0.96,
+      "fpr": 0.04,
+      "fnr": 0.5644444444444444
+    }
+  },
+  "sequential_results": {
+    "drift_only": {
+      "tp": 126,
+      "tn": 993,
+      "fp": 57,
+      "fn": 324,
+      "accuracy": 0.746,
+      "precision": 0.6885245901639344,
+      "recall": 0.28,
+      "f1": 0.3981042654028436,
+      "specificity": 0.9457142857142857,
+      "fpr": 0.054285714285714284,
+      "fnr": 0.72
+    },
+    "fusion_alpha05": {
+      "tp": 212,
+      "tn": 1003,
+      "fp": 47,
+      "fn": 238,
+      "accuracy": 0.81,
+      "precision": 0.8185328185328186,
+      "recall": 0.4711111111111111,
+      "f1": 0.5980253878702397,
+      "specificity": 0.9552380952380952,
+      "fpr": 0.04476190476190476,
+      "fnr": 0.5288888888888889
+    }
+  },
+  "deltas": {
+    "delta_f1_drift": 0.0642,
+    "delta_f1_fusion": 0.0283,
+    "delta_recall_drift": 0.0644,
+    "delta_recall_fusion": 0.0356,
+    "delta_precision_drift": -0.0519,
+    "delta_precision_fusion": -0.005,
+    "delta_fpr_drift": 0.0219,
+    "delta_fpr_fusion": 0.0048
+  },
+  "multi_seed": {
+    "sequential_drift_f1_mean": 0.4006,
+    "sequential_drift_f1_std": 0.0023,
+    "sequential_fusion_f1_mean": 0.6024,
+    "sequential_fusion_f1_std": 0.0046
+  }
+}

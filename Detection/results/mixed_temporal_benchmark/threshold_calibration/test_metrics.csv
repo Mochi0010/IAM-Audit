@@ -1,0 +1,4 @@
+Configuration,Threshold,Precision,Recall,F1,FPR,TP,FP,TN,FN
+Baseline (Default),25.33,0.8182,0.4,0.5373,0.0381,36,8,202,54
+Calibrated Strategy A (Max F1),15.5,0.5727,0.7,0.63,0.2238,63,47,163,27
+Calibrated Strategy B (FPR <= 5%),22.0,0.807,0.5111,0.6259,0.0524,46,11,199,44

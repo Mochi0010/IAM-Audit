@@ -1,0 +1,26 @@
+{
+  "dataset_path": "Datasets/real_catalog_200_dataset.csv",
+  "labels_path": "Datasets/real_catalog_200_labels.csv",
+  "valid": true,
+  "warnings": [],
+  "errors": [],
+  "summary": {
+    "actual_entities": 198,
+    "labeled_entities": 198,
+    "normal_count": 180,
+    "anomaly_count": 18,
+    "anomaly_type_distribution": {
+      "Normal": 180,
+      "SuperAdmin": 4,
+      "WildcardAbuse": 4,
+      "PolicyHoarder": 4,
+      "BridgeUser": 4,
+      "PrivilegeEscalator": 2
+    },
+    "class_balance": {
+      "normal_ratio": 0.9091,
+      "anomaly_ratio": 0.0909
+    },
+    "total_rows": 1505
+  }
+}

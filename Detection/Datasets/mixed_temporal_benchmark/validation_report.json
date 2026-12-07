@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "unique_users": 1500,
+    "target_users": 1500,
+    "missing_snapshots": 0,
+    "total_user_snapshots": 9000,
+    "total_records": 72852,
+    "duplicate_names": 0,
+    "static_consistent": "200/200",
+    "temporal_changed": "200/200",
+    "mixed_both_signals": "50/50",
+    "normal_anomaly_prefix": 0
+  }
+}

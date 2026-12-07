@@ -1,0 +1,65 @@
+{
+  "experiment_type": "temporal",
+  "dataset_name": "test",
+  "dataset_params": {
+    "n_snapshots": 8,
+    "total_entities": 240,
+    "normal_count": 200,
+    "organic_change_count": 20,
+    "anomaly_count": 20,
+    "anomaly_type_distribution": {
+      "Stable": 200,
+      "Organic": 20,
+      "SlowCreep": 5,
+      "RapidEscalation": 5,
+      "SuddenAdmin": 5,
+      "DataAggregator": 5
+    },
+    "class_balance": {
+      "normal_ratio": 0.9167,
+      "anomaly_ratio": 0.0833
+    },
+    "snapshot_row_counts": {
+      "1": 1374,
+      "2": 1394,
+      "3": 1417,
+      "4": 1465,
+      "5": 1528,
+      "6": 1592,
+      "7": 1629,
+      "8": 1640
+    },
+    "entity_overlap_consistent": true
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "model_params": {
+    "isolation_forest_estimators": 200,
+    "contamination": 0.1,
+    "h_weight": 0.4,
+    "ml_weight": 0.6
+  },
+  "alpha": 0.0,
+  "anomaly_categories": [
+    "SlowCreep",
+    "RapidEscalation",
+    "SuddenAdmin",
+    "DataAggregator"
+  ],
+  "purpose": "test",
+  "timestamp": "2026-09-19T00:10:48.346310",
+  "framework_version": "2.0",
+  "total_runtime": 10.873790264129639,
+  "n_seeds": 5,
+  "drift_stats": {
+    "drift_mean": 0.3086809388003393,
+    "drift_std": 0.4137791241750356,
+    "high_threshold": 1.1362391871504105,
+    "medium_threshold": 0.7224600629753749
+  }
+}

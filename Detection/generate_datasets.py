@@ -4,6 +4,13 @@ import random
 import sys
 from collections import defaultdict
 
+# Force UTF-8 output on Windows
+if sys.stdout.encoding != "utf-8":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CATALOG_PATH = os.path.join(SCRIPT_DIR, "Test", "aws_roles_list.csv")
 OUTPUT_DIR = os.path.join(SCRIPT_DIR, "Datasets")
@@ -343,16 +350,6 @@ def generate_dataset(catalog, n_normal, n_anomalies_per_type, seed, dataset_name
         all_rows.extend(generate_rows_for_user(name, "User", policy_actions))
         labels.append((name, "PolicyHoarder"))
 
-    print(f"  Injecting {n_anomalies_per_type} DormantAdmin anomalies...")
-    for i in range(n_anomalies_per_type):
-        name = f"ANOMALY_DormantAdmin_{i:02d}"
-        
-        admin_p = admin_policies[0] if admin_policies else {"name": "AdministratorAccess", "arn": "arn:aws:iam::aws:policy/AdministratorAccess"}
-        policy_actions = [(admin_p["name"], admin_p["arn"], ["*"])]
-        
-        all_rows.extend(generate_rows_for_user(name, "User", policy_actions))
-        labels.append((name, "DormantAdmin"))
-
     print(f"  Injecting {n_anomalies_per_type} BridgeUser anomalies...")
     for i in range(n_anomalies_per_type):
         name = f"ANOMALY_BridgeUser_{i:02d}"
@@ -389,27 +386,6 @@ def generate_dataset(catalog, n_normal, n_anomalies_per_type, seed, dataset_name
             
             all_rows.extend(generate_rows_for_user(name, "User", policy_actions))
             labels.append((name, "PrivilegeEscalator"))
-
-    if n_anomalies_per_type >= 3:
-        n_exfil = max(2, n_anomalies_per_type // 2)
-        print(f"  Injecting {n_exfil} DataExfiltrator anomalies...")
-        for i in range(n_exfil):
-            name = f"ANOMALY_DataExfil_{i:02d}"
-            
-            data_actions = [
-                ("AmazonS3FullAccess", "arn:aws:iam::aws:policy/AmazonS3FullAccess",
-                 ["s3:GetObject", "s3:ListBucket", "s3:GetBucketLocation", "s3:ListAllMyBuckets", "s3:PutObject"]),
-                ("AmazonRDSFullAccess", "arn:aws:iam::aws:policy/AmazonRDSFullAccess",
-                 ["rds:DescribeDBInstances", "rds:DescribeDBClusters", "rds:DescribeDBSnapshots", "rds:CreateDBSnapshot"]),
-                ("AmazonDynamoDBFullAccess", "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess",
-                 ["dynamodb:Scan", "dynamodb:Query", "dynamodb:GetItem", "dynamodb:DescribeTable"]),
-                ("AmazonRedshiftFullAccess", "arn:aws:iam::aws:policy/AmazonRedshiftFullAccess",
-                 ["redshift:DescribeClusters", "redshift:GetClusterCredentials"]),
-            ]
-            
-            selected = random.sample(data_actions, min(random.randint(3, 4), len(data_actions)))
-            all_rows.extend(generate_rows_for_user(name, "User", selected))
-            labels.append((name, "DataExfiltrator"))
 
     return all_rows, labels
 

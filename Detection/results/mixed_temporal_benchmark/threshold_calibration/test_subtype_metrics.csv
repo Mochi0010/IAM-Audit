@@ -1,0 +1,13 @@
+SignalClass,AnomalySubtype,TestCohortSize,TP_Baseline,Recall_Baseline,TP_StrategyA,Recall_StrategyA,TP_StrategyB,Recall_StrategyB
+Static,BridgeUser,10,1,0.1,4,0.4,1,0.1
+Temporal,DataAggregator,10,10,1.0,10,1.0,10,1.0
+Mixed,MixedBridge_SlowCreep,2,2,1.0,2,1.0,2,1.0
+Mixed,MixedHoarder_DataAggregator,2,2,1.0,2,1.0,2,1.0
+Mixed,MixedSuperAdmin_SlowCreep,3,0,0.0,3,1.0,1,0.3333
+Mixed,MixedWildcard_RapidEscalation,3,1,0.3333,3,1.0,3,1.0
+Static,PolicyHoarder,10,5,0.5,10,1.0,10,1.0
+Temporal,RapidEscalation,10,3,0.3,9,0.9,3,0.3
+Temporal,SlowCreep,10,5,0.5,10,1.0,5,0.5
+Temporal,SuddenAdmin,10,0,0.0,0,0.0,0,0.0
+Static,SuperAdmin,10,0,0.0,1,0.1,0,0.0
+Static,WildcardAbuse,10,7,0.7,9,0.9,9,0.9

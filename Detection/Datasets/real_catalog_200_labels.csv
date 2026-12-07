@@ -191,15 +191,9 @@ ANOMALY_PolicyHoarder_00,PolicyHoarder,1
 ANOMALY_PolicyHoarder_01,PolicyHoarder,1
 ANOMALY_PolicyHoarder_02,PolicyHoarder,1
 ANOMALY_PolicyHoarder_03,PolicyHoarder,1
-ANOMALY_DormantAdmin_00,DormantAdmin,1
-ANOMALY_DormantAdmin_01,DormantAdmin,1
-ANOMALY_DormantAdmin_02,DormantAdmin,1
-ANOMALY_DormantAdmin_03,DormantAdmin,1
 ANOMALY_BridgeUser_00,BridgeUser,1
 ANOMALY_BridgeUser_01,BridgeUser,1
 ANOMALY_BridgeUser_02,BridgeUser,1
 ANOMALY_BridgeUser_03,BridgeUser,1
 ANOMALY_PrivEscalation_00,PrivilegeEscalator,1
 ANOMALY_PrivEscalation_01,PrivilegeEscalator,1
-ANOMALY_DataExfil_00,DataExfiltrator,1
-ANOMALY_DataExfil_01,DataExfiltrator,1

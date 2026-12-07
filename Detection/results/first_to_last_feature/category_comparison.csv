@@ -1,0 +1,13 @@
+Category,Baseline_Detected,New_Detected,Total,Baseline_Recall,New_Recall,Delta_Recall
+BridgeUser,11,11,50,0.22,0.22,0.0
+DataAggregator,0,0,50,0.0,0.0,0.0
+MixedBridge_SlowCreep,10,10,10,1.0,1.0,0.0
+MixedHoarder_DataAggregator,10,10,10,1.0,1.0,0.0
+MixedSuperAdmin_SlowCreep,5,2,15,0.3333,0.1333,-0.2
+MixedWildcard_RapidEscalation,15,15,15,1.0,1.0,0.0
+PolicyHoarder,49,48,50,0.98,0.96,-0.02
+RapidEscalation,16,14,50,0.32,0.28,-0.04
+SlowCreep,27,28,50,0.54,0.56,0.02
+SuddenAdmin,11,11,50,0.22,0.22,0.0
+SuperAdmin,8,7,50,0.16,0.14,-0.02
+WildcardAbuse,50,50,50,1.0,1.0,0.0

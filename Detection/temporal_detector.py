@@ -4,6 +4,12 @@ import glob
 import argparse
 import warnings
 
+if sys.stdout.encoding != "utf-8":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 import numpy as np
 import pandas as pd
 
@@ -197,7 +203,6 @@ def classify_drift(drift_report, alpha=0.5):
         temporal_score = alpha * static_normalized + (1 - alpha) * drift_score
         d["temporal_score"] = round(temporal_score, 2)
 
-        all_combined = []
         temporal_results[user] = d
 
     all_combined = np.array([d["temporal_score"] for d in temporal_results.values()])
@@ -351,6 +356,7 @@ def print_results(temporal_results, drift_stats, eval_data, snapshot_data):
             s_color = C.YELLOW
 
         policies_str = f"+{data['policy_count_change']}" if data["policy_count_change"] > 0 else str(data["policy_count_change"])
+        max_tr = data.get("max_transition", "N/A")
 
         print(f"  {s_color}{user:<30}{C.RESET} "
               f"{data['static_score_final']:>7.2f} "

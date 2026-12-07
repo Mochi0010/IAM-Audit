@@ -1,0 +1,13 @@
+Category,Group,Endpoint_Detected,Endpoint_Total,Endpoint_Recall,Sequential_Detected,Sequential_Total,Sequential_Recall,Delta_Recall
+SuperAdmin,STATIC,2,50,0.04,8,50,0.16,0.12
+WildcardAbuse,STATIC,39,50,0.78,50,50,1.0,0.22
+PolicyHoarder,STATIC,32,50,0.64,49,50,0.98,0.34
+BridgeUser,STATIC,5,50,0.1,11,50,0.22,0.12
+SlowCreep,TEMPORAL,25,50,0.5,27,50,0.54,0.04
+RapidEscalation,TEMPORAL,14,50,0.28,16,50,0.32,0.04
+SuddenAdmin,TEMPORAL,1,50,0.02,11,50,0.22,0.2
+DataAggregator,TEMPORAL,50,50,1.0,0,50,0.0,-1.0
+MixedSuperAdmin_SlowCreep,MIXED,1,15,0.0667,5,15,0.3333,0.2667
+MixedWildcard_RapidEscalation,MIXED,7,15,0.4667,15,15,1.0,0.5333
+MixedHoarder_DataAggregator,MIXED,10,10,1.0,10,10,1.0,0.0
+MixedBridge_SlowCreep,MIXED,10,10,1.0,10,10,1.0,0.0

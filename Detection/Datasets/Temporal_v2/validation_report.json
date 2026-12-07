@@ -1,0 +1,37 @@
+{
+  "snapshot_dir": "Datasets/Temporal_v2",
+  "valid": true,
+  "warnings": [],
+  "errors": [],
+  "summary": {
+    "n_snapshots": 8,
+    "total_entities": 240,
+    "normal_count": 200,
+    "organic_change_count": 20,
+    "anomaly_count": 20,
+    "anomaly_type_distribution": {
+      "Stable": 200,
+      "Organic": 20,
+      "SlowCreep": 5,
+      "RapidEscalation": 5,
+      "SuddenAdmin": 5,
+      "DataAggregator": 5
+    },
+    "class_balance": {
+      "normal_ratio": 0.9167,
+      "anomaly_ratio": 0.0833
+    },
+    "snapshot_row_counts": {
+      "1": 1388,
+      "2": 1401,
+      "3": 1450,
+      "4": 1504,
+      "5": 1562,
+      "6": 1640,
+      "7": 1657,
+      "8": 1670
+    },
+    "entity_overlap_consistent": true
+  },
+  "metadata_present": true
+}

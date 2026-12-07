@@ -1,0 +1,72 @@
+{
+  "dataset_type": "mixed_static_temporal",
+  "generation_timestamp": "2026-09-30T01:15:27",
+  "random_seed": 7777,
+  "n_snapshots": 6,
+  "parameters": {
+    "n_normal_stable": 850,
+    "n_normal_organic": 200,
+    "n_static_anomaly": 200,
+    "n_temporal_anomaly": 200,
+    "n_mixed_anomaly": 50,
+    "static_subtypes": {
+      "SuperAdmin": 50,
+      "WildcardAbuse": 50,
+      "PolicyHoarder": 50,
+      "BridgeUser": 50
+    },
+    "temporal_subtypes": {
+      "SlowCreep": 50,
+      "RapidEscalation": 50,
+      "SuddenAdmin": 50,
+      "DataAggregator": 50
+    },
+    "mixed_subtypes": {
+      "MixedSuperAdmin_SlowCreep": 15,
+      "MixedWildcard_RapidEscalation": 15,
+      "MixedHoarder_DataAggregator": 10,
+      "MixedBridge_SlowCreep": 10
+    }
+  },
+  "summary": {
+    "total_entities": 1500,
+    "total_records": 72852,
+    "n_snapshots": 6,
+    "normal_entities": 1050,
+    "static_anomaly_entities": 200,
+    "temporal_anomaly_entities": 200,
+    "mixed_anomaly_entities": 50,
+    "total_anomalies": 450,
+    "anomaly_rate": 0.3
+  },
+  "entity_type_counts": {
+    "Stable": 850,
+    "Organic": 200,
+    "SuperAdmin": 50,
+    "WildcardAbuse": 50,
+    "PolicyHoarder": 50,
+    "BridgeUser": 50,
+    "SlowCreep": 50,
+    "RapidEscalation": 50,
+    "SuddenAdmin": 50,
+    "DataAggregator": 50,
+    "MixedSuperAdmin_SlowCreep": 15,
+    "MixedWildcard_RapidEscalation": 15,
+    "MixedHoarder_DataAggregator": 10,
+    "MixedBridge_SlowCreep": 10
+  },
+  "signal_class_counts": {
+    "Normal": 1050,
+    "Static": 200,
+    "Temporal": 200,
+    "Mixed": 50
+  },
+  "snapshot_row_counts": {
+    "1": 10575,
+    "2": 11097,
+    "3": 11802,
+    "4": 12359,
+    "5": 13178,
+    "6": 13841
+  }
+}

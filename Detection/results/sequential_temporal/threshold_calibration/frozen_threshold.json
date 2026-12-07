@@ -1,0 +1,44 @@
+{
+  "freezing_timestamp": "2026-10-01 10:25:22",
+  "calibration_split": "validation",
+  "validation_entities_count": 300,
+  "validation_normal_count": 210,
+  "validation_anomaly_count": 90,
+  "baseline_threshold": {
+    "threshold": 25.33,
+    "selection_criterion": "Project Default (mu + 1*sigma)",
+    "validation_metrics": {
+      "F1": 0.6316,
+      "Precision": 0.7742,
+      "Recall": 0.5333,
+      "FPR": 0.0667,
+      "TP": 48,
+      "FP": 14
+    }
+  },
+  "strategy_a": {
+    "threshold": 15.5,
+    "selection_criterion": "Global Maximum F1 on Validation Set",
+    "validation_metrics": {
+      "F1": 0.7677,
+      "Precision": 0.7037,
+      "Recall": 0.8444,
+      "FPR": 0.1524,
+      "TP": 76,
+      "FP": 32
+    }
+  },
+  "strategy_b": {
+    "threshold": 31.0,
+    "selection_criterion": "Maximum F1 with False Positive Rate <= 5.0% on Validation Set",
+    "validation_metrics": {
+      "F1": 0.6338,
+      "Precision": 0.8654,
+      "Recall": 0.5,
+      "FPR": 0.0333,
+      "TP": 45,
+      "FP": 7
+    }
+  },
+  "status": "FROZEN_FOR_TEST_EVALUATION"
+}

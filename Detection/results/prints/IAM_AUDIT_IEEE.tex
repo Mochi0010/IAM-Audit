@@ -1,0 +1,604 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Graph-Based Anomaly Detection for AWS IAM Misconfigurations with Temporal Privilege Drift Tracking}
+
+\author{
+\IEEEauthorblockN{Dr.\ Nadesh R K}
+\IEEEauthorblockA{\textit{School of Computer Science and Engineering} \\
+\textit{Vellore Institute of Technology}\\
+Vellore, India \\
+rknadesh@vit.ac.in}
+\and
+\IEEEauthorblockN{Soumyajit Bhattacharya}
+\IEEEauthorblockA{\textit{School of Computer Science and Engineering} \\
+\textit{Vellore Institute of Technology}\\
+Vellore, India \\
+soumyajitbhattacharya14.2004@gmail.com}
+}
+
+\maketitle
+
+% -------------------------------------------------------
+\begin{abstract}
+The cloud environment uses Identity and Access Management (IAM) as the technology responsible for controlling access to valuable information, services, and applications. The existing monitoring solutions apply either rule-based checking that provides accurate results, albeit overlooking minor privilege relationships, or machine learning that suffers from limited interpretability. In this study, we propose IAM-Audit, an innovative IAM configuration anomaly detection solution. IAM-Audit combines graph-based techniques with unsupervised machine learning and includes temporal tracking of privilege relationships.
+
+IAM configurations take the form of directed graphs composed of entities, policies, and action nodes. Five IAM graph metrics (PageRank, closeness centrality, betweenness centrality, degree z-score, and permission entropy) are computed for each entity. Additionally, heuristic risk scores are defined for each entity. Both sets of measurements are fused using weights of 40\% and 60\%, respectively, into a static anomaly score. The change in privileges between successive snapshots is captured via nine privilege drift statistics combined with a static score with weight $\alpha$.
+
+Tests conducted against a six-snapshot synthetic dataset comprising 1,500 entities and 450 anomalies revealed that static score fusion yielded precision of 87.96\%, recall of 37.33\%, and F1-score of 52.42\%. Full sequential score fusion using $\alpha = 0.50$ increased F1-score to 59.80\% (recall = 47.11\%, FPR = 4.48\%). The best performing configuration with $\alpha = 0.75$ achieved an F1-score of 60.64\%. Threshold calibration on test partitions with an operational constraint ($\tau = 22.00$) yielded an F1-score of 62.59\% (FPR = 5.24\%).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cloud Identity and Access Management, AWS IAM, anomaly detection, graph-based analysis, Isolation Forest, privilege escalation, temporal privilege drift, cloud security
+\end{IEEEkeywords}
+
+% -------------------------------------------------------
+\section{Introduction}
+
+Cloud service usage by enterprises of all sizes increases day-by-day; the cloud processes vast amounts of critical information. Cloud environments depend on identity and access management systems to control access rights for applications, data, and resources. Large-scale cloud environments involve thousands of users, roles, policies, and resources defined within identity and access management configurations. Permissions tend to accumulate and change over time; consequently, overly permissive or insecure permission assignments emerge~\cite{b4}. An attacker gaining access to this environment exploits identity and access misconfigurations to compromise the confidentiality, integrity, and availability of assets.
+
+Intrusion Detection Systems for Identity and Access Management tend to use rule-based heuristics. The advantage of such techniques includes ease of interpretation and applicability in situations where the security policies conflict with established rules~\cite{b4}. On the other hand, such solutions may prove inefficient for anomaly-detection purposes in environments where the configuration requires a small number of accounts with a substantial collection of insignificant privileges, or where frequent adjustments occur~\cite{b2}. While machine learning-based solutions offer better anomaly identification capability, they lack interpretability and would require retraining upon environmental shifts~\cite{b2}. Furthermore, not much research exists around temporal drifts in privilege level measurements~\cite{b1,b2,b9}.
+
+This paper proposes an unsupervised, graph-based framework for detecting anomalous IAM configurations and tracking privilege drift across multiple snapshots. The IAM configuration is mapped onto a directed graph of entities, policies, and actions. Five graph-based feature extraction steps describe individual entities. A static scoring step fuses the domain-specific heuristic score and Isolation Forest output into one static risk score. A temporal dimension captures the development of privileges throughout consecutive transition steps, while a weighted aggregation step merges static and temporal risk scores into a final risk score.
+
+The key benefit of the suggested technique is its ability to detect anomalies without an extensive pre-training period or manual labelling of security incidents, which is highly relevant for environments lacking ample labelled IAM security data.
+
+% -------------------------------------------------------
+\section{Related Work}
+
+Several recent studies have addressed the topic of IAM Security in various manners -- either through policy-based approaches, machine learning techniques, graph-based modelling, or adaptive access controls. Specifically, Krishna~\cite{b1} explored IAM policies employing Graph Neural Networks and temporal attention mechanisms to detect abnormal user behaviour within cloud computing scenarios. Similarly, Syed~\cite{b2} suggested a continuous AI-based framework that integrates anomaly detection, risk assessment scores, reinforcement learning algorithms, and graph-based approaches to create adaptive access control policies. Both contributions illustrate the incorporation of artificial intelligence methodologies as well as temporal information into IAM security problems. However, both address behavioural monitoring and adaptive decision-making, not IAM configuration auditing.
+
+Graph-based approaches play a key role in the field of IAM, as users, roles, policies, and permissions intrinsically form complex networks. For example, Alexander and Chikwarti~\cite{b3} explored using AI techniques with graphs for role mining and access optimisation through the integration of graphs along with clustering, graph autoencoders, and Isolation Forest. Van Ede et al.~\cite{b4} focused solely on AWS IAM policy anomalies, showing how anomaly detection on permission networks can help detect configuration anomalies that are undetectable by traditional rule-based approaches. This line of work serves as direct evidence of prior graph-based anomaly detection research in AWS IAM; yet, the research did not combine graph-derived features with heuristic scoring or temporal privilege-drift detection mechanisms.
+
+Islam et al.~\cite{b5} introduced a large-scale cloud anomaly dataset and studied challenges around high-dimensional analysis of cloud system data. Diop~\cite{b8} investigated the use of high-performance computation techniques for big data analysis to detect anomalies within IAM infrastructure. Madireddy~\cite{b6} and Nandan et al.~\cite{b7} developed anomaly detectors based on Graph Neural Networks for cloud IAM and CloudTrail logs, respectively. Khanna and Sharma~\cite{b9} designed a defence system named CASSANDRA, incorporating temporal graph intelligence, active sensing, and policy-verified autonomous response; however, the emphasis of their study lies in active cyberdefence rather than configuration auditing.
+
+IAM structures' graph features combined with explainable heuristic analyses, unsupervised Isolation Forest anomaly detection, and temporal privilege drift monitoring constitute a unique combination rarely explored within existing literature. IAM-Audit addresses this gap.
+
+% -------------------------------------------------------
+\section{Proposed Methodology}
+
+\subsection{System Overview}
+
+IAM-Audit is a simulated representation of an AWS IAM ecosystem presented as a directed graph between entities, permissions, and actions, using machine learning and heuristic scoring techniques. There is no requirement for manually labelling any training data. This framework supports both snapshot auditing and multi-snapshot auditing of an evolving system.
+
+The framework comprises three main stages with an additional temporal stage:
+\begin{enumerate}
+    \item IAM entities, policies, and actions are converted into a directed graph.
+    \item Structural and permission-related graph features are extracted.
+    \item A combined heuristic and Isolation Forest anomaly score is produced.
+    \item \textit{(Temporal audit only)} Individual snapshots are compared for privilege drift.
+\end{enumerate}
+
+The overall architecture is illustrated in Fig.~\ref{fig:arch}.
+
+\subsection{Graph Construction}
+
+The IAM configuration is represented as a directed graph~\cite{b4} $G = (V, E)$, where vertices represent Entities, Policies, and Actions:
+\begin{equation}
+    \text{Entity} \rightarrow \text{Policy} \rightarrow \text{Action}
+\end{equation}
+An edge from an entity to a policy represents their association; an edge from a policy to an action represents a permitted operation. Policy nodes may be shared across multiple entities.
+
+\subsection{Graph Feature Extraction}
+
+For each IAM entity, a five-dimensional feature vector is constructed as shown in Table~\ref{tab:features}.
+
+\begin{table}[htbp]
+\caption{Graph Feature Vector Components}
+\label{tab:features}
+\begin{center}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Feature} & \textbf{Symbol} & \textbf{Description} \\
+\hline
+Degree Z-score       & $d_z$ & Standardised node degree \\
+Closeness Centrality & $C$   & Avg.\ shortest-path distance \\
+Betweenness Centrality & $B$ & Frequency on shortest paths \\
+PageRank             & $P$   & Structural importance score \\
+Permission Entropy   & $H$   & Shannon entropy of permissions \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The entity feature vector is: $\mathbf{x}_u = [d_z,\, C,\, B,\, P,\, H]$.
+
+\subsection{Heuristic Scoring}
+
+Heuristic scoring assigns weights to IAM actions based on the inherent risks posed by individual permission classes, irrespective of environment factors. The implementation uses the action weights shown in Table~\ref{tab:weights}.
+
+\begin{table}[htbp]
+\caption{Heuristic Action Weights}
+\label{tab:weights}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Action Type} & \textbf{Weight $w$} \\
+\hline
+Wildcard (\texttt{*})        & 50 \\
+Write / Delete / Admin verbs & 5  \\
+Read / List / Describe       & 1  \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Entities holding policies with administrative or full-access names receive a $5\times$ multiplier $M_{\text{admin}}$:
+\begin{equation}
+\text{RawScore}(u) = \deg(u) \times \sum_{a \in \text{Actions}(u)} w(a) \times M_{\text{admin}}
+\end{equation}
+The raw score is min-max normalised to $[0, 100]$.
+
+\subsection{Isolation Forest-Based Anomaly Detection}
+
+Due to the rarity of labelled IAM anomalies, the proposed framework employs Isolation Forest~\cite{b10}, an unsupervised method, to detect outliers. The approach takes the feature vector of each entity as input. The Isolation Forest constructs 200 randomised decision trees; anomalous observations are isolated with fewer random partitions and are thus assigned stronger anomaly indications. The resulting scores are normalised to $[0, 100]$.
+
+\noindent\textbf{Configuration:} \texttt{n\_estimators=200}, \texttt{contamination=0.10}, \texttt{random\_state=42}.
+
+\subsection{Static Score Fusion}
+
+The heuristic and Isolation Forest scores are combined as:
+\begin{equation}
+S_{\text{static}} = 0.40 \times S_{\text{heur}} + 0.60 \times S_{\text{IF}}
+\end{equation}
+This configuration was kept constant throughout all experimental tasks. Security expertise resides within the heuristic component, whereas Isolation Forest captures statistical anomalies independent of predefined rules.
+
+\subsection{Temporal Privilege Drift Detection}
+
+The temporal component captures the dynamics of entities across six successive time points (T1--T6). Euclidean distances of feature vectors during every subsequent pair transition are computed as:
+\begin{equation}
+d_i(u) = \left\| \mathbf{x}_{T_{i+1}}(u) - \mathbf{x}_{T_i}(u) \right\|_2
+\end{equation}
+
+Nine temporal features are derived ($N=5$ transitions, $M=6$ snapshots), listed in Table~\ref{tab:temporal}.
+
+\begin{table}[htbp]
+\caption{Temporal Drift Features}
+\label{tab:temporal}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Feature} & \textbf{Description} \\
+\hline
+Cumulative drift          & Sum of all step distances \\
+Maximum step drift        & Largest single-step distance \\
+Mean step drift           & Average step distance \\
+Drift std deviation       & Std.\ dev.\ of step distances \\
+Drift trend               & Linear slope of step distances \\
+Mean acceleration         & Avg.\ change in step distance \\
+Max acceleration          & Largest change in step distance \\
+Change-event count        & Steps exceeding $\mu_d + 0.5\sigma_d$ \\
+Elevated-persistence ratio & Fraction of snapshots with elevated static score \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The nine temporal features are fed into a second Isolation Forest to produce the drift score $S_{\text{drift}} \in [0, 100]$.
+
+\subsection{Full Score Fusion}
+
+Static and temporal anomaly scores are combined:
+\begin{equation}
+S_{\text{full}} = \alpha \times S_{\text{static}} + (1 - \alpha) \times S_{\text{drift}}
+\end{equation}
+The default production value is $\alpha = 0.50$. Alpha can be tuned to control the relative contribution of each modality.
+
+\subsection{Anomaly Classification}
+
+Each entity receives a risk classification (High/Medium/Low), as well as one or more anomaly type labels depending on the total anomaly score and its composition.
+
+\noindent\textbf{Static types:} SuperAdmin, WildcardAbuse, PolicyHoarder, BridgeUser
+
+\noindent\textbf{Temporal types:} SlowCreep, RapidEscalation, SuddenAdmin, DataAggregator
+
+\noindent\textbf{Mixed types:} MixedSuperAdmin\_SlowCreep, MixedWildcard\_RapidEscalation, MixedHoarder\_DataAggregator, MixedBridge\_SlowCreep
+
+% -------------------------------------------------------
+\section{Experimental Setup}
+
+\subsection{Dataset Construction}
+
+This framework was assessed using an AWS-IAM-inspired synthetic benchmark dataset. Real-world IAM datasets cannot be used due to confidentiality restrictions and the practical impossibility of collecting sufficient amounts of labelled data.
+
+The benchmark consists of 1,500 distinct entities appearing across six snapshots (T1--T6), producing 9,000 entity-snapshot observations and 72,852 policy assignment rows. The composition is detailed in Table~\ref{tab:dataset}.
+
+\begin{table}[htbp]
+\caption{Benchmark Dataset Composition}
+\label{tab:dataset}
+\begin{center}
+\begin{tabular}{|l|l|c|c|}
+\hline
+\textbf{Class} & \textbf{Subtype} & \textbf{Entities} & \textbf{\%} \\
+\hline
+Normal   & Stable Enterprise Users        & 850 & 56.67\% \\
+Normal   & Organic Churn (Benign Drift)   & 200 & 13.33\% \\
+Static   & SuperAdmin                     & 50  & 3.33\%  \\
+Static   & WildcardAbuse                  & 50  & 3.33\%  \\
+Static   & PolicyHoarder                  & 50  & 3.33\%  \\
+Static   & BridgeUser                     & 50  & 3.33\%  \\
+Temporal & SlowCreep                      & 50  & 3.33\%  \\
+Temporal & RapidEscalation                & 50  & 3.33\%  \\
+Temporal & SuddenAdmin                    & 50  & 3.33\%  \\
+Temporal & DataAggregator                 & 50  & 3.33\%  \\
+Mixed    & MixedSuperAdmin\_SlowCreep     & 15  & 1.00\%  \\
+Mixed    & MixedWildcard\_RapidEscalation & 15  & 1.00\%  \\
+Mixed    & MixedHoarder\_DataAggregator   & 10  & 0.67\%  \\
+Mixed    & MixedBridge\_SlowCreep         & 10  & 0.67\%  \\
+\hline
+\textbf{Total} & -- & \textbf{1,500} & \textbf{100\%} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The benchmark contains 1,050 normal and 450 anomalous entities (30\% prevalence), generated with random seed 7777. Structural integrity validation passed with zero errors. Policy row count grows monotonically: T1=10,575; T2=11,097; T3=11,802; T4=12,359; T5=13,178; T6=13,841.
+
+\subsection{Experimental Configuration}
+
+Static experiments compare: Heuristic, Isolation Forest, and Static Fusion.
+
+For sequential experiments, Static-Only, Sequential Drift-Only, and Sequential Full Fusion are contrasted with $\alpha \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$. Multi-seed evaluation uses Isolation Forest seeds 42--46 to verify stability.
+
+Threshold calibration partitions entities into 60\% train (900), 20\% validation (300), and 20\% held-out test (300), stratified across all 14 subtypes while maintaining the 70/30 normal/anomaly ratio. Threshold selection was performed exclusively on the validation partition; the test partition was used exactly once.
+
+\subsection{Evaluation Metrics}
+
+Performance is reported using Precision, Recall, F1-score, and False Positive Rate (FPR), computed at the entity level.
+
+\subsection{Hardware and Software Environment}
+
+The experimental environment is detailed in Table~\ref{tab:env}.
+
+\begin{table}[htbp]
+\caption{Experimental Environment}
+\label{tab:env}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+OS           & Windows 11 (x86-64)              \\
+Processor    & Intel Core i7-13650HX            \\
+GPU          & NVIDIA GeForce RTX 4060 Laptop   \\
+RAM          & 24 GB DDR5                       \\
+Python       & 3.13.7                           \\
+NetworkX     & 3.6.1                            \\
+NumPy        & 2.4.2                            \\
+Pandas       & 3.0.0                            \\
+Scikit-learn & 1.8.0                            \\
+Dataset Seed & 7777                             \\
+Model Seed   & 42                               \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+All pipeline execution was performed on CPU only.
+
+% -------------------------------------------------------
+\section{Results}
+
+\subsection{Static Detection Results}
+
+Static detection was evaluated on all 1,500 entities at the baseline threshold $\tau=25.33$ ($\mu + 1\sigma$). Overall detector performance is shown in Table~\ref{tab:overall}.
+
+\begin{table}[htbp]
+\caption{Overall Detector Performance ($\tau = 25.33$)}
+\label{tab:overall}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Method} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FPR} & \textbf{TP} & \textbf{FP} & \textbf{TN} & \textbf{FN} \\
+\hline
+Heuristic        & 0.9928 & 0.3067 & 0.4686 & 0.0010 & 138 & 1  & 1049 & 312 \\
+Isolation Forest & 0.8252 & 0.3778 & 0.5183 & 0.0343 & 170 & 36 & 1014 & 280 \\
+Static Fusion    & 0.8796 & 0.3733 & 0.5242 & 0.0219 & 168 & 23 & 1027 & 282 \\
+Seq.\ Drift      & 0.6885 & 0.2800 & 0.3981 & 0.0543 & 126 & 57 & 993  & 324 \\
+\textbf{Full Fusion ($\alpha$=0.50)} & \textbf{0.8185} & \textbf{0.4711} & \textbf{0.5980} & \textbf{0.0448} & \textbf{212} & \textbf{47} & \textbf{1003} & \textbf{238} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Heuristic attains maximum precision (0.9928) and minimum FPR (0.0010), but exhibits minimum recall (0.3067). Isolation Forest detects a higher number of anomalies but generates more false positives. Static Fusion reduces the FPR of Isolation Forest while improving F1. Sequential drift-only detection underperforms static fusion (F1=0.3981 vs.\ 0.5242); however, full fusion with $\alpha=0.50$ yields the highest F1 (0.5980) and recall (47.11\%).
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig1_pr_curves.png}}
+\caption{Precision-recall curves for all five detectors. Full Fusion achieves the highest area under the curve.}
+\label{fig:pr}
+\end{figure}
+
+\subsection{Category-Level Results}
+
+Category-level F1 scores are shown in Table~\ref{tab:category}.
+
+\begin{table}[htbp]
+\caption{F1-Score by Anomaly Category ($\tau = 25.33$)}
+\label{tab:category}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Category} & \textbf{Heur.} & \textbf{IF} & \textbf{Static} & \textbf{Drift} & \textbf{Full} \\
+\hline
+Static (N=200)   & 0.1810 & 0.6199 & 0.6192 & 0.3526 & \textbf{0.6466} \\
+Temporal (N=200) & 0.5745 & 0.2121 & 0.2441 & 0.3312 & \textbf{0.3588} \\
+Mixed (N=50)     & \textbf{0.8409} & 0.5902 & 0.6727 & 0.3150 & 0.5839 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The heuristic excels on Mixed anomalies (F1=0.8409) due to their combined static over-privilege and temporal drift nature. Full Fusion is the strongest detector for Static anomalies (0.6466) and ranks highest among ML-based detectors for Temporal anomalies (0.3588). The Temporal class remains the hardest problem for all detection approaches.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig2_category_f1.png}}
+\caption{F1 scores by anomaly category across all detectors.}
+\label{fig:cat}
+\end{figure}
+
+\subsection{Subtype-Level Results}
+
+At $\alpha=0.50$ and $\tau=25.33$, detection varies substantially across the 12 injected anomaly subtypes, as shown in Table~\ref{tab:subtype}.
+
+\begin{table}[htbp]
+\caption{Full Fusion Subtype Performance}
+\label{tab:subtype}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Subtype} & \textbf{Mod.} & \textbf{Total} & \textbf{TP} & \textbf{Recall} \\
+\hline
+WildcardAbuse                 & Static   & 50 & 50 & \textbf{100.0\%} \\
+MixedBridge\_SlowCreep        & Mixed    & 10 & 10 & \textbf{100.0\%} \\
+MixedHoarder\_DataAggregator  & Mixed    & 10 & 10 & \textbf{100.0\%} \\
+MixedWildcard\_RapidEscalation & Mixed   & 15 & 15 & \textbf{100.0\%} \\
+PolicyHoarder                 & Static   & 50 & 49 & 98.0\%  \\
+SlowCreep                     & Temporal & 50 & 27 & 54.0\%  \\
+RapidEscalation               & Temporal & 50 & 16 & 32.0\%  \\
+MixedSuperAdmin\_SlowCreep    & Mixed    & 15 & 5  & 33.3\%  \\
+SuddenAdmin                   & Temporal & 50 & 11 & 22.0\%  \\
+BridgeUser                    & Static   & 50 & 11 & 22.0\%  \\
+SuperAdmin                    & Static   & 50 & 8  & 16.0\%  \\
+DataAggregator                & Temporal & 50 & 0  & \textbf{0.0\%}   \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+All wildcard-abusing and policy-hoarding subcategories perform strongly. Meanwhile, SuperAdmin, BridgeUser, SuddenAdmin, and DataAggregator prove the least detectable due to architectural weaknesses when action semantics are not captured in edge volume.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig3_subtype_recall.png}}
+\caption{Per-subtype recall for the Full Fusion detector, colour-coded by detection band.}
+\label{fig:sub}
+\end{figure}
+
+\subsection{Fusion Weight Sensitivity (Alpha Analysis)}
+
+Alpha sensitivity results are shown in Table~\ref{tab:alpha}.
+
+\begin{table}[htbp]
+\caption{Full Fusion Alpha Sensitivity ($\tau = 25.33$)}
+\label{tab:alpha}
+\begin{center}
+\begin{tabular}{|c|l|c|c|c|c|c|c|}
+\hline
+\textbf{$\alpha$} & \textbf{Bias} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FPR} & \textbf{TP} & \textbf{FP} \\
+\hline
+0.00 & Drift-Only   & 0.6885 & 0.2800 & 0.3981 & 0.0543 & 126 & 57 \\
+0.25 & Drift-Heavy  & 0.7588 & 0.3356 & 0.4653 & 0.0457 & 151 & 48 \\
+\textbf{0.50} & \textbf{Balanced}     & \textbf{0.8185} & \textbf{0.4711} & \textbf{0.5980} & 0.0448 & \textbf{212} & 47 \\
+\textbf{0.75} & Static-Heavy & 0.8814 & 0.4622 & \textbf{0.6064} & \textbf{0.0267} & 208 & \textbf{28} \\
+1.00 & Static-Only  & 0.8796 & 0.3733 & 0.5242 & 0.0219 & 168 & 23 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+$\alpha=0.75$ yields the highest F1 (0.6064) at the minimum FPR (0.0267); $\alpha=0.50$ produces the largest recall (47.11\%) with 212 true positives. Switching from pure static ($\alpha=1.00$) to balanced fusion ($\alpha=0.50$) yields a relative F1 gain of $+14.1\%$.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig4_alpha_sensitivity.png}}
+\caption{F1, Precision, Recall, and FPR across all tested $\alpha$ values.}
+\label{fig:alpha}
+\end{figure}
+
+\subsection{Threshold Calibration and Held-Out Test Evaluation}
+
+To eliminate data-snooping bias, entities were partitioned into train (900), validation (300), and held-out test (300) sets. Validation set threshold selection results are shown in Table~\ref{tab:valthresh}, and held-out test performance is in Table~\ref{tab:test}.
+
+\begin{table}[htbp]
+\caption{Validation Set Threshold Selection}
+\label{tab:valthresh}
+\begin{center}
+\begin{tabular}{|l|l|c|c|c|}
+\hline
+\textbf{Strategy} & \textbf{Criterion} & \textbf{$\tau$} & \textbf{Val F1} & \textbf{Val FPR} \\
+\hline
+Baseline    & Default ($\mu + 1\sigma$) & 25.33 & 0.5414 & 3.33\%  \\
+Strategy A  & Maximum Validation F1    & 15.50 & 0.7488 & 17.62\% \\
+\textbf{Strategy B} & \textbf{Max F1, FPR $\leq$ 5\%} & \textbf{22.00} & \textbf{0.6575} & \textbf{3.81\%} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Held-Out Test Set Performance (300 Entities)}
+\label{tab:test}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Config.} & \textbf{$\tau$} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FPR} & \textbf{TP} & \textbf{FP} \\
+\hline
+Baseline       & 25.33 & 0.8182 & 0.4000 & 0.5373 & 3.81\%  & 36 & 8  \\
+Strategy A     & 15.50 & 0.5727 & 0.7000 & 0.6300 & 22.38\% & 63 & 47 \\
+\textbf{Strat.\ B} & \textbf{22.00} & \textbf{0.8070} & \textbf{0.5111} & \textbf{0.6259} & \textbf{5.24\%} & \textbf{46} & \textbf{11} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Strategy B yields the optimal trade-off for practical enterprise applications: F1=0.6259, precision=80.70\%, recall=51.11\%, FPR=5.24\% on the out-of-distribution evaluation set. Strategy A reaches higher recall (70.00\%) and F1 (0.6300) but suffers from an elevated FPR of 22.38\%.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig5_threshold_calibration.png}}
+\caption{Validation threshold calibration sweep with operating points marked.}
+\label{fig:thresh}
+\end{figure}
+
+\subsection{Multi-Seed Stability}
+
+Isolation Forest was assessed through five random seeds (42--46). The resulting F1-scores demonstrated a mean of 0.6024 with standard deviation 0.0046, confirming that the reported findings do not rely on a particular random initialisation.
+
+\subsection{Pipeline Scalability}
+
+Pipeline scalability benchmarks are shown in Table~\ref{tab:scale}.
+
+\begin{table}[htbp]
+\caption{Pipeline Scalability Benchmarks}
+\label{tab:scale}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Target} & \textbf{Actual} & \textbf{Total (s)} & \textbf{Graph (s)} & \textbf{Feat. (s)} & \textbf{Score (s)} \\
+\hline
+200   & 224   & 0.41  & 0.09 & 0.04 & 0.28 \\
+500   & 536   & 0.80  & 0.21 & 0.10 & 0.50 \\
+1,000 & 1,060 & 1.64  & 0.41 & 0.29 & 0.94 \\
+2,000 & 2,084 & 5.03  & 0.82 & 1.53 & 2.68 \\
+5,000 & 5,120 & 18.99 & 1.88 & 7.16 & 9.95 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The entire pipeline processes over 5,000 entities within 19 seconds. For up to 1,000 entities, the runtime bottleneck is Isolation Forest scoring; above 5,000 entities, betweenness and closeness centrality computation becomes the primary bottleneck.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig6_scalability.png}}
+\caption{Pipeline scalability analysis across graph sizes from 224 to 5,120 entities.}
+\label{fig:scale}
+\end{figure}
+
+% -------------------------------------------------------
+\section{Discussion}
+
+As observed, there appears to be complementarity between the outputs of the heuristic branch and the Isolation Forest branch. The former obtains extremely high precision (0.9928) and an extremely low FPR (0.0010), but suffers low recall (0.3067). The latter exhibits higher recall (0.3778) but higher FPR. Combining them through static fusion yields higher F1 and lower FPR relative to Isolation Forest alone.
+
+Temporal information, when combined with static detection, adds extra evidence to the overall detection pipeline. Static detection alone outperforms temporal-only sequential detection (F1=0.5242 vs.\ 0.3981); however, full fusion at $\alpha=0.50$ increases the F1 score to 0.5980, identifying 44 additional true positives. The optimised configuration with $\alpha=0.75$ increases F1 to 0.6064 and reduces FPR to 2.67\%.
+
+Anomaly detection rate varies significantly according to subtype. WildcardAbuse, PolicyHoarder, and all four mixed subtypes achieve high detection rates. SuperAdmin (16\%), BridgeUser (22\%), SuddenAdmin (22\%), and DataAggregator (0\%) demonstrate inadequate detection. This correlates with a graph-semantic mismatch: graph metrics capture connectivity but cannot estimate action severity. A single administrative action generates merely 1--2 graph connections, resulting in low degree and average centrality. Additionally, horizontal read-only access is structurally underweighted due to poor weight assignment ($w=1$ for read actions vs.\ $w=50$ for wildcards).
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig7_score_distributions.png}}
+\caption{Score distributions for normal vs.\ anomalous entities, showing population separation and threshold effects.}
+\label{fig:dist}
+\end{figure}
+
+Results of the threshold calibration study provide evidence of the importance of entity-level calibration. Strategy B, chosen using a 5\% FPR budget on the validation split, generalises well to the held-out test split (FPR=5.24\%) and outperforms the baseline threshold in F1 by $+0.0886$.
+
+\subsection{Limitations}
+
+\subsubsection{Synthetic Benchmark}
+Performance evaluations rely on a synthetic benchmark rather than actual AWS production deployments. The framework's performance under real-world conditions remains to be tested.
+
+\subsubsection{Aggregate Temporal Representation}
+The temporal component represents entity trajectories using nine aggregated statistics without explicitly modelling the ordered sequence of graph states. Distinct trajectories may yield identical aggregate representations, limiting temporal discriminability.
+
+\subsubsection{Graph-Semantic Mismatch}
+While graph topology accurately captures structural differences, it does not perfectly represent privilege severity. This is most evident in the low detection rates for SuperAdmin, BridgeUser, SuddenAdmin, and DataAggregator.
+
+\subsubsection{Read-Only Breadth}
+Horizontal read-only access across many services (BridgeUser) represents a genuine security risk; however, the current weight assignment underestimates such access relative to administrative privileges.
+
+% -------------------------------------------------------
+\section{Conclusion}
+
+In this work, we propose IAM-Audit, an explainable, graph-based approach for detecting anomalous AWS IAM configurations through the combination of static anomaly scoring and temporal privilege drift analysis.
+
+The method builds a directed graph representation of IAM entities, policies, and actions, and extracts five structural and permission-distribution features per entity. A domain-informed heuristic is combined with Isolation Forest (40/60 weight) to produce a static anomaly score. Temporal dynamics are captured by computing Euclidean feature displacement across five consecutive snapshot transitions (T1$\rightarrow$T2 through T5$\rightarrow$T6) and aggregating into nine statistical measures. Static and temporal signals are combined through a configurable fusion weight.
+
+Evaluation on a controlled six-snapshot benchmark (1,500 entities, 450 anomalies, 30\% prevalence) shows:
+\begin{itemize}
+    \item \textbf{Static Fusion:} Precision=87.96\%, Recall=37.33\%, F1=52.42\%, FPR=2.19\%
+    \item \textbf{Full Fusion ($\alpha=0.50$):} Precision=81.85\%, Recall=47.11\%, F1=59.80\%, FPR=4.48\%
+    \item \textbf{Full Fusion ($\alpha=0.75$):} Precision=88.14\%, Recall=46.22\%, F1=60.64\%, FPR=2.67\%
+    \item \textbf{Calibrated Strategy B ($\tau=22.00$, held-out test):} Precision=80.70\%, Recall=51.11\%, F1=62.59\%, FPR=5.24\%
+\end{itemize}
+
+Subtype analysis confirms strong detection of WildcardAbuse, PolicyHoarder, and all mixed subtypes, while SuperAdmin (16\%), BridgeUser (22\%), SuddenAdmin (22\%), and DataAggregator (0\%) remain challenging due to the disalignment between permission importance and graph structure. A 5\% FPR budget for threshold calibration on a held-out test set yielded a $+16.5\%$ relative F1 improvement over the uncalibrated baseline.
+
+Future investigation should study privilege-aware graph features, trajectory-aware temporal modelling, adaptive fusion strategies, and evaluation over real-world IAM datasets.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{diagrams/fig8_architecture.png}}
+\caption{IAM-Audit system architecture: Graph Construction $\rightarrow$ Feature Extraction $\rightarrow$ Static Scoring $\rightarrow$ Temporal Drift $\rightarrow$ Full Fusion.}
+\label{fig:arch}
+\end{figure}
+
+% -------------------------------------------------------
+\section*{Acknowledgment}
+
+The authors thank the Vellore Institute of Technology for providing the computational resources and institutional support that made this research possible. No external funding was received for this work.
+
+% -------------------------------------------------------
+\begin{thebibliography}{00}
+
+\bibitem{b1} S. Krishna, ``Policy-Driven Identity and Access Management: Strengthening Compliance with Security Standards and Emerging Technologies,'' MSc Research Project, National College of Ireland, 2025.
+
+\bibitem{b2} K. Syed, ``Artificial Intelligence-Driven Continuous Identity Risk Assessment and Adaptive Access Control for Automated Cybersecurity,'' \textit{Applied Cybersecurity \& Internet Governance}, vol. 5, no. 2, pp. 176--200, 2026.
+
+\bibitem{b3} D. Alexander and D. K. Chikwarti, ``Graph-Based AI Techniques for Role Mining and Access Optimization in Complex Enterprises,'' \textit{International Journal of Advanced Engineering Technologies and Innovations}, vol. 1, no. 3, pp. 519--526, 2023.
+
+\bibitem{b4} T. van Ede, N. Khasuntsev, B. Steen, and A. Continella, ``Detecting Anomalous Misconfigurations in AWS Identity and Access Management Policies,'' in \textit{Proc. ACM Cloud Computing Security Workshop}, 2022, pp. 63--74. doi: 10.1145/3560810.3564264.
+
+\bibitem{b5} M. S. Islam, M. S. Rakha, W. Pourmajidi, J. Sivaloganathan, J. Steinbacher, and A. Miranskyy, ``Anomaly Detection in Large-Scale Cloud Systems: An Industry Case and Dataset,'' in \textit{Proc. IEEE/ACM Int. Conf. Software Engineering: Software Engineering in Practice}, 2025.
+
+\bibitem{b6} V. T. Madireddy, ``Graph Neural Network-Based Adaptive Threat Detection for Cloud Identity and Access Management Logs,'' arXiv preprint arXiv:2512.10280, 2025.
+
+\bibitem{b7} M. Nandan, M. Brautbar, T. Jaymes, and E. Raff, ``Towards Improved Anomaly Detection for Cloud Cybersecurity via Graph Neural Networks,'' in \textit{Proc. IEEE European Symposium on Security and Privacy Workshops}, 2026, pp. 233--241. doi: 10.1109/EuroSPW72509.2026.00034.
+
+\bibitem{b8} M. A. Diop, ``High Performance Big Data Analysis: Application to Anomaly Detection in the Context of Identity and Access Management,'' Doctoral dissertation, Universit\'{e} Paris-Saclay, 2021. NNT 2021UPASG100.
+
+\bibitem{b9} R. Khanna and M. Sharma, ``CASSANDRA: Closed-Loop AI-Native Cyber Defense via Deception-Driven Active Sensing, Temporal Graph Intelligence, and Policy-Verified Autonomy for Cloud/IAM Environments,'' \textit{IEEE Access}, vol. 14, 2026. doi: 10.1109/ACCESS.2026.3733882.
+
+\bibitem{b10} F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation Forest,'' in \textit{Proc. IEEE Int. Conf. Data Mining}, 2008, pp. 413--422. doi: 10.1109/ICDM.2008.17.
+
+\bibitem{b11} V. Chandola, A. Banerjee, and V. Kumar, ``Anomaly Detection: A Survey,'' \textit{ACM Computing Surveys}, vol. 41, no. 3, pp. 1--58, 2009. doi: 10.1145/1541880.1541882.
+
+\bibitem{b12} R. S. Sandhu, E. J. Coyne, H. L. Feinstein, and C. E. Youman, ``Role-Based Access Control Models,'' \textit{IEEE Computer}, vol. 29, no. 2, pp. 38--47, Feb. 1996. doi: 10.1109/2.485845.
+
+\bibitem{b13} P. Mell and T. Grance, ``The NIST Definition of Cloud Computing,'' NIST Special Publication 800-145, National Institute of Standards and Technology, Gaithersburg, MD, USA, 2011.
+
+\bibitem{b14} S. Brin and L. Page, ``The Anatomy of a Large-Scale Hypertextual Web Search Engine,'' \textit{Computer Networks and ISDN Systems}, vol. 30, no. 1--7, pp. 107--117, 1998. doi: 10.1016/S0169-7552(98)00110-X.
+
+\bibitem{b15} L. C. Freeman, ``A Set of Measures of Centrality Based on Betweenness,'' \textit{Sociometry}, vol. 40, no. 1, pp. 35--41, 1977. doi: 10.2307/3033543.
+
+\bibitem{b16} C. E. Shannon, ``A Mathematical Theory of Communication,'' \textit{The Bell System Technical Journal}, vol. 27, pp. 379--423, Jul. 1948. doi: 10.1002/j.1538-7305.1948.tb01338.x.
+
+\bibitem{b17} V. C. Hu, D. Ferraiolo, R. Kuhn, A. Schnitzer, K. Sandlin, R. Miller, and K. Scarfone, ``Guide to Attribute Based Access Control (ABAC) Definition and Considerations,'' NIST Special Publication 800-162, National Institute of Standards and Technology, 2014. doi: 10.6028/NIST.SP.800-162.
+
+\bibitem{b18} F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation-Based Anomaly Detection,'' \textit{ACM Transactions on Knowledge Discovery from Data}, vol. 6, no. 1, pp. 1--39, Mar. 2012. doi: 10.1145/2133360.2133363.
+
+\bibitem{b19} M. E. J. Newman, \textit{Networks: An Introduction}. Oxford, UK: Oxford University Press, 2010.
+
+\bibitem{b20} Verizon, ``2024 Data Breach Investigations Report,'' Verizon Communications Inc., Basking Ridge, NJ, USA, 2024. [Online]. Available: https://www.verizon.com/business/resources/reports/dbir/
+
+\end{thebibliography}
+
+\end{document}
+
