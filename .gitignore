@@ -1,4 +1,4 @@
 __pycache__/ 
 *.pyc 
-Detection/results/scalability_tmp/ 
-Detection/results/audit_runs/ 
+archived/superseded_experiments/scalability_tmp/ 
+app/Detection/results/audit_runs/ 
